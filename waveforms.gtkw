@@ -1,0 +1,38 @@
+[*]
+[*] GTKWave Analyzer v3.3.118 (w)1999-2023 BSI
+[*] Sat Oct 31 20:30:20 2026
+[*]
+[dumpfile] "/home/ale/Documentos/Tarea2/resultados.vcd"
+[dumpfile_mtime] "Sat Oct 31 19:57:43 2026"
+[dumpfile_size] 57980
+[savefile] "/home/ale/Documentos/Tarea2/waveforms.gtkw"
+[timestart] 0
+[size] 1920 1007
+[pos] -834 -1
+*-8.000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] testbench.
+[sst_width] 276
+[signals_width] 190
+[sst_expanded] 1
+[sst_vpaned_height] 299
+@28
+testbench.prb.clock
+testbench.prb.reset
+testbench.prb.start_stb
+testbench.prb.rnw
+@22
+testbench.prb.gen_i2c_address[6:0]
+testbench.prb.gen_wr_data[15:0]
+testbench.prb.rec_i2c_address[6:0]
+@28
+testbench.gen.scl
+testbench.gen.sda_out
+testbench.gen.sda_oe
+@22
+testbench.gen.rd_data[15:0]
+@28
+testbench.rec.sda_in
+@22
+testbench.rec.wr_data[15:0]
+[pattern_trace] 1
+[pattern_trace] 0

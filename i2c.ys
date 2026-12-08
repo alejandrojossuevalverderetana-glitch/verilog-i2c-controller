@@ -1,0 +1,59 @@
+# =========================================================
+# Sintesis con cmos_cells.lib (BUF, NOT, NAND, NOR, DFF)
+# Se sintetizan por separado el generador (sta) y el receptor
+# =========================================================
+
+# ---------------------------------------------------------
+# Generador de transacciones: sta
+# ---------------------------------------------------------
+# read design
+read_verilog generador.v
+
+# elaborate design hierarchy
+hierarchy -check -top generador
+
+# the high-level stuff
+# (-nodffe -nosdff: la libreria solo tiene un DFF simple, sin enable ni reset)
+proc; opt -nodffe -nosdff; fsm; opt -nodffe -nosdff; memory; opt -nodffe -nosdff
+
+# mapping to internal cell library
+techmap; opt -nodffe -nosdff
+
+# mapping flip-flops to cmos_cells.lib
+dfflibmap -liberty ./cmos_cells.lib
+
+# mapping logic to cmos_cells.lib
+abc -liberty ./cmos_cells.lib
+
+# Generate GraphViz output
+show -format dot -prefix generador_grafo generador
+
+# cleanup
+clean
+
+stat -top generador -liberty ./cmos_cells.lib
+
+# write synthesized design
+write_verilog -noattr generador_synth.v
+
+
+# ---------------------------------------------------------
+# Receptor de transacciones: receptor
+# ---------------------------------------------------------
+design -reset
+
+read_verilog receptor.v
+hierarchy -check -top receptor
+
+proc; opt -nodffe -nosdff; fsm; opt -nodffe -nosdff; memory; opt -nodffe -nosdff
+techmap; opt -nodffe -nosdff
+dfflibmap -liberty ./cmos_cells.lib
+abc -liberty ./cmos_cells.lib
+
+show -format dot -prefix receptor_grafo receptor
+
+clean
+
+stat -top receptor -liberty ./cmos_cells.lib
+
+write_verilog -noattr receptor_synth.v
